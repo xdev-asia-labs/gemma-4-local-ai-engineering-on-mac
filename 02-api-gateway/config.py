@@ -15,8 +15,9 @@ MAX_RETRIES = int(os.getenv("MAX_RETRIES", "3"))
 MAX_PROMPT_LENGTH = int(os.getenv("MAX_PROMPT_LENGTH", "10000"))
 RATE_LIMIT_RPM = int(os.getenv("RATE_LIMIT_RPM", "60"))
 
-# Allowed models whitelist
-ALLOWED_MODELS = {"gemma4", "gemma4:2b", "gemma4:9b"}
+# Allowed models whitelist (mở rộng qua env ALLOWED_MODELS)
+_extra = set(filter(None, os.getenv("ALLOWED_MODELS", "").split(",")))
+ALLOWED_MODELS = {"gemma4", "gemma4:2b", "gemma4:9b"} | _extra
 
 # API Keys (in production, use a secrets manager)
 API_KEYS = set(filter(None, os.getenv("API_KEYS", "").split(",")))

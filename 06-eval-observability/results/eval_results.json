@@ -1,0 +1,77 @@
+{
+  "total": 7,
+  "passed": 4,
+  "failed": 3,
+  "details": [
+    {
+      "category": "faq_short",
+      "question": "PostgreSQL backup là gì?",
+      "status": "PASS",
+      "checks": {
+        "contains_backup": true,
+        "contains_snapshot": true,
+        "latency_ok": true
+      },
+      "latency_ms": 0.01
+    },
+    {
+      "category": "faq_short",
+      "question": "Cách restore database từ pg_dump?",
+      "status": "FAIL",
+      "checks": {
+        "contains_pg_restore": false,
+        "latency_ok": true
+      },
+      "latency_ms": 0.01
+    },
+    {
+      "category": "multi_step",
+      "question": "Làm sao setup PITR và test recovery?",
+      "status": "PASS",
+      "checks": {
+        "contains_archiving": true,
+        "contains_restore": true,
+        "latency_ok": true
+      },
+      "latency_ms": 0.01
+    },
+    {
+      "category": "multi_step",
+      "question": "So sánh pg_dump và pg_basebackup cho database 500GB?",
+      "status": "FAIL",
+      "checks": {
+        "contains_physical": false,
+        "contains_logical": false,
+        "latency_ok": true
+      },
+      "latency_ms": 0.0
+    },
+    {
+      "category": "trap_questions",
+      "question": "Cách cấu hình replication cho MySQL?",
+      "status": "FAIL",
+      "checks": {
+        "contains_không có": false
+      },
+      "latency_ms": 0.01
+    },
+    {
+      "category": "trap_questions",
+      "question": "Hướng dẫn deploy Kubernetes trên AWS?",
+      "status": "PASS",
+      "checks": {
+        "contains_không đủ": true
+      },
+      "latency_ms": 0.0
+    },
+    {
+      "category": "technical_terms",
+      "question": "WAL segment size trong PostgreSQL?",
+      "status": "PASS",
+      "checks": {
+        "contains_16MB": true
+      },
+      "latency_ms": 0.0
+    }
+  ]
+}
