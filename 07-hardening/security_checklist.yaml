@@ -1,0 +1,57 @@
+api_security:
+  - task: "API key rotation every 30 days"
+    done: false
+  - task: "Key stored in secrets manager (not .env in prod)"
+    done: false
+  - task: "Revoke compromised keys immediately"
+    done: false
+  - task: "Monitor key usage patterns"
+    done: false
+
+rbac_setup:
+  - task: "Admin group: manage prompts, models, settings"
+    done: false
+  - task: "User group: query only"
+    done: false
+  - task: "Service group: api-only access"
+    done: false
+  - task: "Separate auth per service (no shared keys)"
+    done: false
+
+audit_logging:
+  - task: "Immutable audit log"
+    done: false
+  - task: "Log all admin actions with timestamp"
+    done: false
+  - task: "Log all model/prompt changes"
+    done: false
+  - task: "Separate confidential logs (secrets, PII)"
+    done: false
+
+rate_limiting:
+  - task: "Per-user limits: 100 requests/hour"
+    done: false
+  - task: "Per-team limits: 10,000 requests/hour"
+    done: false
+  - task: "Burst limit: 10 requests/second"
+    done: false
+  - task: "Graceful degradation when limit hit"
+    done: false
+
+data_retention:
+  chat_history:
+    duration: "90 days"
+    deletion: "automatic"
+  chat_logs:
+    duration: "180 days"
+    deletion: "automatic"
+  feedback_data:
+    duration: "1 year"
+    deletion: "manual_review_required"
+  eval_datasets:
+    duration: "indefinite"
+    deletion: "manual"
+  audit_logs:
+    duration: "indefinite"
+    deletion: "never"
+    immutable: true

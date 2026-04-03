@@ -1,0 +1,33 @@
+# API Gateway
+fastapi>=0.115.0
+uvicorn>=0.34.0
+pydantic>=2.10.0
+requests>=2.32.0
+httpx>=0.28.0
+
+# RAG & Embeddings
+langchain>=0.3.0
+langchain-community>=0.3.0
+sentence-transformers>=3.4.0
+chromadb>=0.6.0
+rank-bm25>=0.2.2
+
+# Prompt Contracts & Eval
+jsonschema>=4.23.0
+pyyaml>=6.0.2
+pytest>=8.3.0
+pytest-asyncio>=0.25.0
+
+# Data Processing
+pypdf>=5.0.0
+markdownify>=0.14.0
+
+# PII Detection
+regex>=2024.11.0
+
+# Monitoring
+prometheus-client>=0.21.0
+
+# Utilities
+python-dotenv>=1.0.1
+numpy>=2.0.0

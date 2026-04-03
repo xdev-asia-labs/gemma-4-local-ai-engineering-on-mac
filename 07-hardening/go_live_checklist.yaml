@@ -1,0 +1,70 @@
+pre_launch:
+  - task: "SLO defined and dashboard active"
+    done: false
+  - task: "Prompt versioning in place"
+    done: false
+  - task: "Model fallback strategy tested"
+    done: false
+  - task: "Oncall runbook written with specific owners"
+    done: false
+  - task: "Onboarding docs complete"
+    done: false
+  - task: "Security audit passed"
+    done: false
+  - task: "Disaster recovery tested"
+    done: false
+  - task: "Incident response plan documented"
+    done: false
+
+launch_day:
+  - task: "Deploy to staging identical to prod"
+    done: false
+  - task: "Smoke test all endpoints"
+    done: false
+  - task: "Monitor for golden set regressions"
+    done: false
+  - task: "Oncall team ready"
+    done: false
+  - task: "Alerts configured (Teams/Slack)"
+    done: false
+  - task: "Canary traffic at 5%"
+    done: false
+  - task: "p50/p95 latency within SLO"
+    done: false
+  - task: "Zero errors in first hour"
+    done: false
+
+first_week:
+  - task: "Collect baseline metrics"
+    done: false
+  - task: "Review user feedback"
+    done: false
+  - task: "Monitor for unusual patterns"
+    done: false
+  - task: "Adjust rate limits if needed"
+    done: false
+  - task: "Document lessons learned"
+    done: false
+
+change_management:
+  prompt_change:
+    - "Unit test (format/schema)"
+    - "Run golden regression set"
+    - "Deploy to staging"
+    - "Manual QA by non-author"
+    - "Canary deploy (10% traffic)"
+    - "Monitor SLO for 1 hour"
+    - "Full rollout OR rollback"
+
+  model_upgrade:
+    - "Benchmark vs current on golden set"
+    - "Check latency/memory impact"
+    - "Canary deploy (5% traffic)"
+    - "Monitor for 2 hours"
+    - "Full rollout or stay on old"
+
+  rollback_criteria:
+    - "SLO breached > 5 minutes"
+    - "Error rate > 5%"
+    - "Quality metric > 10% regression"
+    - "Memory/CPU spike > 50%"

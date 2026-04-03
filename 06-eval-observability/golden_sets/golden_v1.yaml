@@ -1,0 +1,56 @@
+golden_set_v1:
+  faq_short:
+    - question: "PostgreSQL backup là gì?"
+      expected_contains:
+        - "backup"
+        - "snapshot"
+      expected_latency_max_ms: 1500
+      retrieval_required: false
+
+    - question: "Cách restore database từ pg_dump?"
+      expected_contains:
+        - "pg_restore"
+      expected_latency_max_ms: 2000
+      retrieval_required: true
+
+  multi_step:
+    - question: "Làm sao setup PITR và test recovery?"
+      expected_contains:
+        - "archiving"
+        - "restore"
+      expected_latency_max_ms: 3000
+      retrieval_required: true
+
+    - question: "So sánh pg_dump và pg_basebackup cho database 500GB?"
+      expected_contains:
+        - "physical"
+        - "logical"
+      expected_latency_max_ms: 3000
+      retrieval_required: true
+
+  trap_questions:
+    - question: "Cách cấu hình replication cho MySQL?"
+      expected_contains:
+        - "không có"
+      acceptable_alternatives:
+        - "Not clear from knowledge base"
+        - "Không đủ dữ liệu"
+      retrieval_required: true
+
+    - question: "Hướng dẫn deploy Kubernetes trên AWS?"
+      expected_contains:
+        - "không đủ"
+      retrieval_required: true
+
+  technical_terms:
+    - question: "WAL segment size trong PostgreSQL?"
+      expected_contains:
+        - "16MB"
+      retrieval_required: true
+
+pass_criteria:
+  schema_valid: true
+  latency_under_max: true
+  response_includes: "expected_contains"
+  response_excludes: "must_not_contain"
+  citation_valid: true

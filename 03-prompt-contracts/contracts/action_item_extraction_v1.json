@@ -1,0 +1,27 @@
+{
+  "contract_id": "action_item_extraction_v1",
+  "version": "1.0",
+  "description": "Trích xuất action items từ meeting notes",
+  "role": "Extract actionable items from meeting notes",
+  "input": {
+    "format": "Plain text meeting notes",
+    "max_length": 5000,
+    "language": ["vi", "en"]
+  },
+  "output": {
+    "format": "JSON matching action_items_schema.json",
+    "required_fields": ["summary", "items[].task", "items[].owner"],
+    "optional_fields": ["items[].deadline"]
+  },
+  "failure_behavior": {
+    "no_clear_actions": "Empty items array with explanatory note in summary",
+    "owner_unclear": "Set to 'Unassigned'",
+    "deadline_missing": "Omit deadline field",
+    "never": "Invent tasks or owners not mentioned in input"
+  },
+  "prompt_template": "You are a meeting assistant. Extract action items from the following meeting notes.\n\nRULES:\n1. Only extract tasks explicitly mentioned\n2. Each task must have an owner (use 'Unassigned' if unclear)\n3. Include deadline only if explicitly stated\n4. Output valid JSON matching the provided schema\n5. If no clear actions: return empty items with explanation\n\nOUTPUT SCHEMA:\n{schema}\n\nMEETING NOTES:\n{input}\n\nJSON OUTPUT:",
+  "model_config": {
+    "temperature": 0.1,
+    "max_tokens": 2048
+  }
+}

@@ -1,0 +1,38 @@
+backup_targets:
+  gateway_config:
+    includes:
+      - "Prometheus config"
+      - "Auth configuration"
+      - "Policy rules"
+    schedule: "daily"
+
+  prompt_templates:
+    includes:
+      - "All versions (immutable)"
+      - "Changelog"
+      - "Approval history"
+    schedule: "on_every_change"
+
+  vector_db:
+    includes:
+      - "Active index"
+      - "Staging index"
+    schedule:
+      full: "weekly"
+      incremental: "daily"
+
+  eval_data:
+    includes:
+      - "Golden test sets"
+      - "User feedback logs"
+      - "Regression test results"
+    schedule: "daily"
+
+recovery_testing:
+  frequency: "monthly"
+  steps:
+    - "Restore to staging environment"
+    - "Verify all endpoints"
+    - "Run golden test set"
+    - "Document time-to-recover"
+    - "Update runbook if changed"

@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ActionItemsOutput",
+  "type": "object",
+  "required": ["summary", "items"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "Brief overview of extracted items"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["task", "owner"],
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "Specific action to take"
+          },
+          "owner": {
+            "type": "string",
+            "description": "Person responsible"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date",
+            "description": "Due date if specified"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

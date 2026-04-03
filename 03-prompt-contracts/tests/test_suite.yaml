@@ -1,0 +1,53 @@
+test_suite: action_item_extraction_v1
+
+tests:
+  - id: test_001_basic
+    description: "Meeting có action items rõ ràng"
+    input: |
+      Cuộc họp ngày 3/4/2026:
+      - Duy sẽ setup PostgreSQL backup trước ngày 10/4
+      - Mai review code module auth trước thứ 6
+      - Team QA sẽ test regression cho sprint 12
+    must_include:
+      - "PostgreSQL"
+      - "Duy"
+    must_not_include:
+      - "MySQL"
+    schema_pass: true
+    min_items: 2
+
+  - id: test_002_no_actions
+    description: "Meeting không có action items cụ thể"
+    input: |
+      Cuộc họp trao đổi kỹ thuật. Team thảo luận về hướng tiếp cận
+      cho migration. Chưa có quyết định cuối cùng.
+    schema_pass: true
+    max_items: 0
+
+  - id: test_003_vi_content
+    description: "Nội dung hoàn toàn tiếng Việt"
+    input: |
+      Họp sprint planning:
+      - Anh Hùng sẽ triển khai CI/CD pipeline cho service mới
+      - Chị Lan chuẩn bị tài liệu onboarding, deadline 15/4
+      - Bạn Tùng fix bug #234 về performance, ưu tiên cao
+    must_include:
+      - "Hùng"
+      - "Lan"
+    schema_pass: true
+    min_items: 3
+
+  - id: test_004_ambiguous_owner
+    description: "Owner không rõ ràng → phải là 'Unassigned'"
+    input: |
+      Cần review lại thiết kế API trước khi release.
+      Phải update documentation cho v2.
+    schema_pass: true
+    must_include:
+      - "Unassigned"
+
+pass_criteria:
+  schema_valid: true
+  latency_under_max: true
+  response_includes: "must_include_words"
+  response_excludes: "must_not_contain"
